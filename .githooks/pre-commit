@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# Full quality gate before every commit. Emergencies only: git commit --no-verify
+set -e
+make check

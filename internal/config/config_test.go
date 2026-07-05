@@ -13,7 +13,7 @@ func TestLoadDefaults(t *testing.T) {
 	if cfg.Port != "8080" {
 		t.Errorf("Port = %q, want %q", cfg.Port, "8080")
 	}
-	if cfg.DatabaseURL != "postgres://app:app@localhost:5432/app?sslmode=disable" {
+	if cfg.DatabaseURL != "postgres://app:app@localhost:5432/app?sslmode=disable" { //nolint:gosec // dev-default connection string, not a real credential
 		t.Errorf("DatabaseURL = %q", cfg.DatabaseURL)
 	}
 	if cfg.SessionTTL != 24*time.Hour {
