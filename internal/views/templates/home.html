@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1 class="text-3xl font-bold mb-4">Welcome</h1>
+<p class="mb-6 text-gray-700">Go + PostgreSQL MVC template with server-side rendering and passwordless email login.</p>
+{{if .User}}
+  <a href="/dashboard" class="inline-block rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Go to dashboard</a>
+{{else}}
+  <a href="/login" class="inline-block rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Log in with email</a>
+{{end}}
+{{end}}

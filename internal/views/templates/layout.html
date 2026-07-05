@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · Go MVC Template</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <nav class="bg-white shadow px-6 py-3 flex items-center gap-6">
+    <a href="/" class="font-semibold">Go MVC Template</a>
+    <div class="ml-auto flex items-center gap-4">
+      {{if .User}}
+        <a href="/dashboard" class="hover:underline">Dashboard</a>
+        <span class="text-sm text-gray-500">{{.User.Email}}</span>
+        <form method="post" action="/logout">
+          <button type="submit" class="text-sm text-red-600 hover:underline">Log out</button>
+        </form>
+      {{else}}
+        <a href="/login" class="hover:underline">Log in</a>
+      {{end}}
+    </div>
+  </nav>
+  <main class="max-w-xl mx-auto p-6">{{template "content" .}}</main>
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>
